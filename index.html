@@ -1,42 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Academic Projects</title><style>
-:root{--ink:#1c1f26;--muted:#5c6370;--bg:#fafafa;--panel:#fff;--line:#e2e4e9;--a:#2746c7;--b:#c8641e;--soft:#a9afba;--grid:#eceef2;--ok:#1a7f4b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eceef2;--muted:#a3a9b5;--bg:#14161b;--panel:#1d2027;--line:#33373f;--a:#8ea4ff;--b:#f0a35e;--soft:#6d7482;--grid:#2b2f37;--ok:#55c78b}}
-:root[data-theme="dark"]{--ink:#eceef2;--muted:#a3a9b5;--bg:#14161b;--panel:#1d2027;--line:#33373f;--a:#8ea4ff;--b:#f0a35e;--soft:#6d7482;--grid:#2b2f37;--ok:#55c78b}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yovel Mizrahi Projects</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--paper:#ffffff;--ink:#1b2a41;--ink2:#4a5a70;--rule:#c9d2dc;--grid:#eef2f6;--blue:#2f5da8;--blue2:#9db4d9;--mark:#ffd34d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121a26;--ink:#e8edf3;--ink2:#a7b3c2;--rule:#33425a;--grid:#1c2636;--blue:#7fa6e8;--blue2:#3c5683;--mark:#b38b14}}
+:root[data-theme="dark"]{--paper:#121a26;--ink:#e8edf3;--ink2:#a7b3c2;--rule:#33425a;--grid:#1c2636;--blue:#7fa6e8;--blue2:#3c5683;--mark:#b38b14}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:24px 16px}
-main{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1{font:400 2rem/1.2 Georgia,"Times New Roman",serif;margin:0}
-h2{font-size:1.35rem;font-weight:600;margin:14px 0 0}
-h3{font-size:1.05rem;font-weight:600;margin:0}
-.ctx{color:var(--muted);margin:4px 0 0}
-.take{font-size:1.1rem;margin:10px 0 0;max-width:62rem}
-.back{font-size:.875rem;color:var(--a);text-decoration:none}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
-.lab{font-size:.8125rem;color:var(--muted);margin:0}
-.val{font:400 1.75rem/1.25 Georgia,"Times New Roman",serif;margin:4px 0;font-variant-numeric:tabular-nums}
-.sub{font-size:.8125rem;color:var(--muted);margin:0}
-.note{font-size:.8125rem;color:var(--muted);margin:4px 0 12px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:14px}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.sheet{max-width:1100px;margin:28px auto;background:var(--paper);border:1.5px solid var(--ink);padding:0}
+@media (max-width:1140px){.sheet{margin:16px}}
+a{color:var(--blue)}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-bottom:1px solid var(--rule);font-size:.875rem}
+.top a{text-decoration:none}.top span{color:var(--ink2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-bottom:1.5px solid var(--ink)}
+.hero .t{padding:36px 28px 32px}
+h1{font:600 clamp(2.3rem,5vw,3.6rem)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.005em;margin:0 0 16px;max-width:16ch}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0;color:var(--ink)}
+.tb{margin:0;border-left:1.5px solid var(--ink);display:grid;grid-template-columns:auto 1fr;align-content:stretch;font-size:.875rem}
+.tb dt,.tb dd{margin:0;padding:9px 14px;border-bottom:1px solid var(--rule)}
+.tb dt{color:var(--ink2);border-right:1px solid var(--rule)}
+.tb dd{font-weight:500}
+.tb dt:last-of-type,.tb dd:last-of-type{border-bottom:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.tb{border-left:0;border-top:1.5px solid var(--ink)}}
+section{padding:30px 28px;border-bottom:1px solid var(--rule)}
+section:last-child{border-bottom:0}
+h2{font:600 1.75rem/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:600 1.05rem/1.3 "IBM Plex Sans",sans-serif;margin:0 0 4px}
+.note{color:var(--ink2);font-size:.9375rem;margin:0 0 20px;max-width:70ch}
+p{margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:1.5px solid var(--ink)}
+.fig{padding:16px 16px 4px 0}
+.fig+.fig{padding-left:16px;border-left:1px solid var(--rule)}
+@media (max-width:620px){.fig+.fig{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.num{font:600 2.6rem/1 "Barlow Condensed",sans-serif;display:inline;background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 2px;font-variant-numeric:tabular-nums}
+.fig p{font-size:.875rem;color:var(--ink2);margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 32px}
+.pairs p{color:var(--ink2);font-size:.9375rem}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px 26px;counter-reset:f}.flow li{position:relative;border:1.5px solid var(--ink);padding:12px 14px;margin:0;counter-increment:f}.flow li b{display:block;margin-bottom:4px}.flow li b::before{content:counter(f) '. '}.flow li span{color:var(--ink2);font-size:.875rem;line-height:1.45;display:block}.flow li:not(:last-child)::after{content:'';position:absolute;right:-21px;top:50%;width:14px;border-top:1.5px solid var(--ink)}@media (max-width:620px){.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;width:0;height:14px;border-top:0;border-left:1.5px solid var(--ink)}}
+.flow text{font-family:"IBM Plex Sans",sans-serif;fill:var(--ink)}
+.flow .s{fill:var(--ink2);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.n{text-align:right}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:600;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.n{text-align:right;white-space:nowrap}
-.ok{color:var(--ok)}
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
-.step{flex:1 1 11rem;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
-.step b{display:block;font-size:.875rem}.step span{font-size:.8125rem;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--muted);margin-bottom:8px}
-.sw{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px}
-svg{display:block;width:100%;height:auto}
-svg text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--muted)}
-figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
-a.project{display:block;text-decoration:none;color:inherit}a.project:hover h3{color:var(--a)}
-</style></head><body><main><header><h1>Academic projects</h1><p class="ctx">Yovel Mizrahi. B.Sc. in Industrial Engineering &amp; Management.</p></header>
-<section class="tiles">
-<a class="project card" href="project-monitor/"><h3>Project monitoring dashboard</h3><p class="sub">Critical path and earned value monitoring for a software project.</p></a>
-<a class="project card" href="simulation/"><h3>Supermarket checkout simulation</h3><p class="sub">Arena discrete-event model and Excel Monte Carlo.</p></a>
-<a class="project card" href="data-mining/"><h3>Voting-pattern analysis with PCA</h3><p class="sub">Python dimensionality reduction on election data.</p></a>
-</section></main></body></html>
+.bars{display:grid;grid-template-columns:minmax(120px,auto) 1fr 3.5rem;gap:10px 12px;align-items:center;font-size:.9375rem}
+.bars .b{height:12px;background:var(--grid)}
+.bars .b i{display:block;height:100%;background:var(--blue2)}
+.bars .b i.win{background:var(--blue)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.bars .w{font-weight:600}
+.gantt{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 14px;align-items:center;font-size:.9375rem}
+.gantt .tr{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 10%)}
+.gantt .tr i{position:absolute;top:2px;bottom:2px;background:var(--blue)}
+.gantt .tr i.buf{background:var(--mark)}
+.axis{grid-column:2;display:flex;justify-content:space-between;color:var(--ink2);font-size:.8125rem}
+ul{margin:0;padding-left:18px}li{margin:0 0 6px}
+.lvl{font-weight:600}
+.foot{padding:14px 28px;font-size:.875rem;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1.5px solid var(--ink)}
+.cards a{display:block;color:inherit;text-decoration:none;padding:22px 24px 22px 0;border-bottom:1px solid var(--rule)}
+.cards a:hover h3,.cards a:focus-visible h3{color:var(--blue);text-decoration:underline}
+.cards .k{color:var(--ink2);font-size:.875rem;margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){.num{animation:mk .7s ease-out both}@keyframes mk{from{background-size:0 100%}}.num{background-repeat:no-repeat;background-size:100% 100%}}
+</style></head><body><div class="sheet"><div class="top"><span>Yovel Mizrahi · Industrial Engineering &amp; Management</span></div><header class="hero"><div class="t"><h1>Academic and personal projects</h1><p class="lede">Analysis, simulation, optimization and product work from my B.Sc. in Industrial Engineering &amp; Management.</p></div><dl class="tb"><dt>Name</dt><dd>Yovel Mizrahi</dd><dt>Degree</dt><dd>B.Sc. Industrial Engineering &amp; Management</dd><dt>College</dt><dd>Afeka, expected 2027</dd><dt>Contact</dt><dd><a href="mailto:yovelm3@gmail.com">yovelm3@gmail.com</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/yovel-mizrahi-863710245/">Profile</a></dd></dl></header><section><h2>Projects</h2><div class="cards"><a href="final-project.html"><h3>AI agent for personal expense management</h3><p class="k">Final project</p><p style="margin:6px 0 0">Clustering, anomaly detection and forecasting, with an AI agent that explains spending.</p></a><a href="project-monitor.html"><h3>Project monitoring dashboard</h3><p class="k">Project Management</p><p style="margin:6px 0 0">Critical path and earned value monitoring for a 10-activity software project.</p></a><a href="simulation.html"><h3>Supermarket checkout simulation</h3><p class="k">Simulation</p><p style="margin:6px 0 0">Arena model built from 21,445 customer records, validated against observed data.</p></a><a href="data-mining.html"><h3>Voting-pattern analysis with PCA</h3><p class="k">Data Mining</p><p style="margin:6px 0 0">Python analysis of two Knesset elections across 11,700+ ballot boxes.</p></a><a href="100bephysics.html"><h3>100 BePhysics</h3><p class="k">Personal project</p><p style="margin:6px 0 0">Bagrut physics practice site with step-by-step, animated solutions.</p></a></div></section><div class="foot">Yovel Mizrahi · B.Sc. Industrial Engineering &amp; Management, Afeka</div></div></body></html>
