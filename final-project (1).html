@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expense AI Agent</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--paper:#ffffff;--ink:#1b2a41;--ink2:#4a5a70;--rule:#c9d2dc;--grid:#eef2f6;--blue:#2f5da8;--blue2:#9db4d9;--mark:#ffd34d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121a26;--ink:#e8edf3;--ink2:#a7b3c2;--rule:#33425a;--grid:#1c2636;--blue:#7fa6e8;--blue2:#3c5683;--mark:#b38b14}}
+:root[data-theme="dark"]{--paper:#121a26;--ink:#e8edf3;--ink2:#a7b3c2;--rule:#33425a;--grid:#1c2636;--blue:#7fa6e8;--blue2:#3c5683;--mark:#b38b14}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.sheet{max-width:1100px;margin:28px auto;background:var(--paper);border:1.5px solid var(--ink);padding:0}
+@media (max-width:1140px){.sheet{margin:16px}}
+a{color:var(--blue)}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-bottom:1px solid var(--rule);font-size:.875rem}
+.top a{text-decoration:none}.top span{color:var(--ink2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-bottom:1.5px solid var(--ink)}
+.hero .t{padding:36px 28px 32px}
+h1{font:600 clamp(2.3rem,5vw,3.6rem)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.005em;margin:0 0 16px;max-width:16ch}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0;color:var(--ink)}
+.tb{margin:0;border-left:1.5px solid var(--ink);display:grid;grid-template-columns:auto 1fr;align-content:stretch;font-size:.875rem}
+.tb dt,.tb dd{margin:0;padding:9px 14px;border-bottom:1px solid var(--rule)}
+.tb dt{color:var(--ink2);border-right:1px solid var(--rule)}
+.tb dd{font-weight:500}
+.tb dt:last-of-type,.tb dd:last-of-type{border-bottom:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.tb{border-left:0;border-top:1.5px solid var(--ink)}}
+section{padding:30px 28px;border-bottom:1px solid var(--rule)}
+section:last-child{border-bottom:0}
+h2{font:600 1.75rem/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:600 1.05rem/1.3 "IBM Plex Sans",sans-serif;margin:0 0 4px}
+.note{color:var(--ink2);font-size:.9375rem;margin:0 0 20px;max-width:70ch}
+p{margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:1.5px solid var(--ink)}
+.fig{padding:16px 16px 4px 0}
+.fig+.fig{padding-left:16px;border-left:1px solid var(--rule)}
+@media (max-width:620px){.fig+.fig{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.num{font:600 2.6rem/1 "Barlow Condensed",sans-serif;display:inline;background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 2px;font-variant-numeric:tabular-nums}
+.fig p{font-size:.875rem;color:var(--ink2);margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 32px}
+.pairs p{color:var(--ink2);font-size:.9375rem}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px 26px;counter-reset:f}.flow li{position:relative;border:1.5px solid var(--ink);padding:12px 14px;margin:0;counter-increment:f}.flow li b{display:block;margin-bottom:4px}.flow li b::before{content:counter(f) '. '}.flow li span{color:var(--ink2);font-size:.875rem;line-height:1.45;display:block}.flow li:not(:last-child)::after{content:'';position:absolute;right:-21px;top:50%;width:14px;border-top:1.5px solid var(--ink)}@media (max-width:620px){.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;width:0;height:14px;border-top:0;border-left:1.5px solid var(--ink)}}
+.flow text{font-family:"IBM Plex Sans",sans-serif;fill:var(--ink)}
+.flow .s{fill:var(--ink2);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.n{text-align:right}
+.scroll{overflow-x:auto}
+.bars{display:grid;grid-template-columns:minmax(120px,auto) 1fr 3.5rem;gap:10px 12px;align-items:center;font-size:.9375rem}
+.bars .b{height:12px;background:var(--grid)}
+.bars .b i{display:block;height:100%;background:var(--blue2)}
+.bars .b i.win{background:var(--blue)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.bars .w{font-weight:600}
+.gantt{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 14px;align-items:center;font-size:.9375rem}
+.gantt .tr{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 10%)}
+.gantt .tr i{position:absolute;top:2px;bottom:2px;background:var(--blue)}
+.gantt .tr i.buf{background:var(--mark)}
+.axis{grid-column:2;display:flex;justify-content:space-between;color:var(--ink2);font-size:.8125rem}
+ul{margin:0;padding-left:18px}li{margin:0 0 6px}
+.lvl{font-weight:600}
+.foot{padding:14px 28px;font-size:.875rem;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1.5px solid var(--ink)}
+.cards a{display:block;color:inherit;text-decoration:none;padding:22px 24px 22px 0;border-bottom:1px solid var(--rule)}
+.cards a:hover h3,.cards a:focus-visible h3{color:var(--blue);text-decoration:underline}
+.cards .k{color:var(--ink2);font-size:.875rem;margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){.num{animation:mk .7s ease-out both}@keyframes mk{from{background-size:0 100%}}.num{background-repeat:no-repeat;background-size:100% 100%}}
+</style></head><body><div class="sheet"><div class="top"><a href="./">All projects</a><span>Final project</span></div><header class="hero"><div class="t"><h1>AI agent for personal expense management</h1><p class="lede">A web app that turns a household’s raw card and bank transactions into spending categories, anomaly alerts and forecasts, with an AI agent that explains what it found in plain language.</p></div><dl class="tb"><dt>Project</dt><dd>B.Sc. final project</dd><dt>Track</dt><dd>Business Analytics</dd><dt>Team</dt><dd>3 students</dd><dt>Stage</dt><dd>Charter approved, in development</dd><dt>Submission</dt><dd>July 2027</dd><dt>Stack</dt><dd>Python, scikit-learn, Streamlit, LLM API</dd></dl></header><section><h2>Success targets</h2><p class="note">Set in the project charter. Results will replace these targets at final submission.</p>
+<div class="figs"><div class="fig"><span class="num">85%</span><p>classification accuracy when assigning transactions to categories</p></div><div class="fig"><span class="num">90%+</span><p>of planted anomalies detected in a test file</p></div><div class="fig"><span class="num">&lt;15 s</span><p>from CSV upload to first insight, for 1,000+ rows</p></div><div class="fig"><span class="num">0.80</span><p>minimum fit for the spending forecast model</p></div></div></section>
+<section><h2>Why existing apps fall short</h2><p class="note">From our review of YNAB, Monarch Money, FamilyBiz and RiseUp.</p>
+<div class="pairs"><div><h3>Statements are unreadable</h3><p>Merchant codes hide what was bought, so users categorize by hand.</p></div>
+<div><h3>They look backward</h3><p>Most show history. Forecasts, where they exist, are generic.</p></div>
+<div><h3>Alerts are rigid</h3><p>Alerts fire on fixed budget limits, not on real changes in behavior.</p></div>
+<div><h3>No one to ask</h3><p>Users cannot ask what a pattern means or what to do next.</p></div></div></section>
+<section><h2>How data moves through the system</h2><p class="note">One direction, five layers. Personal details are masked locally before anything reaches the language model.</p>
+<ol class="flow" aria-label="System data flow in five layers"><li><b>Ingest</b><span>CSV files from several banks and cards mapped to one schema of 10+ fields</span></li><li><b>Analyze</b><span>Clustering into categories, anomaly detection and regression forecasts</span></li><li><b>Protect</b><span>Local masking of personal and merchant identifiers</span></li><li><b>Explain</b><span>An orchestrator agent coordinates agents for anomalies, insights and chat</span></li><li><b>Present</b><span>Streamlit dashboard with a built-in chat window</span></li></ol></section>
+<section><h2>Choosing the solution</h2><p class="note">Six criteria weighted by pairwise comparison, then three alternatives scored from 1 to 5.</p>
+<div class="cols"><div><h3>Criteria weights</h3><div class="bars" style="margin-top:12px"><span>Data security and privacy</span><div class="b"><i style="width:100%"></i></div><span class="v">0.333</span><span>Analytics fit</span><div class="b"><i style="width:80%"></i></div><span class="v">0.267</span><span>AI and conversation</span><div class="b"><i style="width:40%"></i></div><span class="v">0.133</span><span>Operating cost</span><div class="b"><i style="width:40%"></i></div><span class="v">0.133</span><span>Development time</span><div class="b"><i style="width:20%"></i></div><span class="v">0.067</span><span>Flexibility</span><div class="b"><i style="width:20%"></i></div><span class="v">0.067</span></div></div>
+<div><h3>Weighted score out of 5</h3><div class="bars" style="margin-top:12px"><span class="w">Hybrid: custom analytics + LLM API</span><div class="b"><i class="win" style="width:85.3%"></i></div><span class="v w">4.267</span><span class="">Full custom development</span><div class="b"><i class="" style="width:84.0%"></i></div><span class="v ">4.200</span><span class="">Off-the-shelf software</span><div class="b"><i class="" style="width:49.3%"></i></div><span class="v ">2.467</span></div>
+<p class="note" style="margin-top:16px">The hybrid builds the analytics in-house and uses an external language model for conversation. It avoids training a model from scratch while keeping control of the analysis.</p></div></div></section>
+<section><h2>Objectives and how each is measured</h2>
+<div class="scroll"><table><thead><tr><th>Objective</th><th>Measure</th><th>Target</th></tr></thead><tbody><tr><td>Training dataset</td><td>Synthesize representative household transactions</td><td>Hundreds of thousands of records</td></tr><tr><td>Data ingestion</td><td>Map CSV files from different sources to one table</td><td>10+ fixed fields</td></tr><tr><td>Spending clusters</td><td>Tune the number of clusters with silhouette score and elbow method</td><td>Positive mean silhouette</td></tr><tr><td>Forecasting</td><td>Compare forecasts with held-out months, total and by category</td><td>Model fit 0.80+</td></tr><tr><td>Anomaly detection</td><td>Precision and recall on a file with planted anomalies</td><td>90%+ detected</td></tr><tr><td>AI advice</td><td>Beta testers rate accuracy and relevance</td><td>Questionnaire score</td></tr><tr><td>Responsiveness</td><td>Timestamp logging from upload to first insight</td><td>Under 15 seconds</td></tr></tbody></table></div></section>
+<section><h2>Plan and risks</h2><div class="cols">
+<div><h3>Development phases</h3><p class="note">Overlapping phases, with a 7 working-day reserve before submission.</p><div class="gantt"><span>Requirements and KPIs</span><div class="tr"><i class="" style="left:0%;width:14%"></i></div><span>Data model and algorithms</span><div class="tr"><i class="" style="left:10%;width:20%"></i></div><span>Interface design</span><div class="tr"><i class="" style="left:24%;width:14%"></i></div><span>Development and data pipeline</span><div class="tr"><i class="" style="left:30%;width:40%"></i></div><span>LLM integration and masking</span><div class="tr"><i class="" style="left:58%;width:22%"></i></div><span>Testing and validation</span><div class="tr"><i class="" style="left:74%;width:20%"></i></div><span>Final report and reserve</span><div class="tr"><i class="buf" style="left:90%;width:10%"></i></div><div class="axis"><span>Charter</span><span>Submission, July 2027</span></div></div></div>
+<div><h3>Main risks</h3><p class="note">From the project risk register.</p><div class="scroll"><table><thead><tr><th>Risk</th><th>Level</th><th>Response</th></tr></thead><tbody><tr><td>Analytics core runs late</td><td><span class="lvl">High</span></td><td>Build the interface and report in parallel</td></tr><tr><td>Language model gives wrong answers</td><td><span class="lvl">High</span></td><td>Strict accuracy targets and edge-case tests</td></tr><tr><td>Low data quality</td><td>Medium-high</td><td>More effort in data cleaning</td></tr><tr><td>Slow dashboard</td><td>Medium</td><td>Develop the interface on mock data</td></tr><tr><td>Scope gap with course expectations</td><td>Low</td><td>Early sign-off on use cases</td></tr></tbody></table></div></div></div></section><div class="foot">Yovel Mizrahi · B.Sc. Industrial Engineering &amp; Management, Afeka</div></div></body></html>

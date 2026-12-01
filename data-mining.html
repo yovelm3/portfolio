@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voting Pattern PCA</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--paper:#ffffff;--ink:#1b2a41;--ink2:#4a5a70;--rule:#c9d2dc;--grid:#eef2f6;--blue:#2f5da8;--blue2:#9db4d9;--mark:#ffd34d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121a26;--ink:#e8edf3;--ink2:#a7b3c2;--rule:#33425a;--grid:#1c2636;--blue:#7fa6e8;--blue2:#3c5683;--mark:#b38b14}}
+:root[data-theme="dark"]{--paper:#121a26;--ink:#e8edf3;--ink2:#a7b3c2;--rule:#33425a;--grid:#1c2636;--blue:#7fa6e8;--blue2:#3c5683;--mark:#b38b14}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.sheet{max-width:1100px;margin:28px auto;background:var(--paper);border:1.5px solid var(--ink);padding:0}
+@media (max-width:1140px){.sheet{margin:16px}}
+a{color:var(--blue)}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-bottom:1px solid var(--rule);font-size:.875rem}
+.top a{text-decoration:none}.top span{color:var(--ink2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-bottom:1.5px solid var(--ink)}
+.hero .t{padding:36px 28px 32px}
+h1{font:600 clamp(2.3rem,5vw,3.6rem)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.005em;margin:0 0 16px;max-width:16ch}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin:0;color:var(--ink)}
+.tb{margin:0;border-left:1.5px solid var(--ink);display:grid;grid-template-columns:auto 1fr;align-content:stretch;font-size:.875rem}
+.tb dt,.tb dd{margin:0;padding:9px 14px;border-bottom:1px solid var(--rule)}
+.tb dt{color:var(--ink2);border-right:1px solid var(--rule)}
+.tb dd{font-weight:500}
+.tb dt:last-of-type,.tb dd:last-of-type{border-bottom:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.tb{border-left:0;border-top:1.5px solid var(--ink)}}
+section{padding:30px 28px;border-bottom:1px solid var(--rule)}
+section:last-child{border-bottom:0}
+h2{font:600 1.75rem/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:600 1.05rem/1.3 "IBM Plex Sans",sans-serif;margin:0 0 4px}
+.note{color:var(--ink2);font-size:.9375rem;margin:0 0 20px;max-width:70ch}
+p{margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:1.5px solid var(--ink)}
+.fig{padding:16px 16px 4px 0}
+.fig+.fig{padding-left:16px;border-left:1px solid var(--rule)}
+@media (max-width:620px){.fig+.fig{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.num{font:600 2.6rem/1 "Barlow Condensed",sans-serif;display:inline;background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 2px;font-variant-numeric:tabular-nums}
+.fig p{font-size:.875rem;color:var(--ink2);margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 32px}
+.pairs p{color:var(--ink2);font-size:.9375rem}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px 26px;counter-reset:f}.flow li{position:relative;border:1.5px solid var(--ink);padding:12px 14px;margin:0;counter-increment:f}.flow li b{display:block;margin-bottom:4px}.flow li b::before{content:counter(f) '. '}.flow li span{color:var(--ink2);font-size:.875rem;line-height:1.45;display:block}.flow li:not(:last-child)::after{content:'';position:absolute;right:-21px;top:50%;width:14px;border-top:1.5px solid var(--ink)}@media (max-width:620px){.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;width:0;height:14px;border-top:0;border-left:1.5px solid var(--ink)}}
+.flow text{font-family:"IBM Plex Sans",sans-serif;fill:var(--ink)}
+.flow .s{fill:var(--ink2);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.n{text-align:right}
+.scroll{overflow-x:auto}
+.bars{display:grid;grid-template-columns:minmax(120px,auto) 1fr 3.5rem;gap:10px 12px;align-items:center;font-size:.9375rem}
+.bars .b{height:12px;background:var(--grid)}
+.bars .b i{display:block;height:100%;background:var(--blue2)}
+.bars .b i.win{background:var(--blue)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.bars .w{font-weight:600}
+.gantt{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 14px;align-items:center;font-size:.9375rem}
+.gantt .tr{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 10%)}
+.gantt .tr i{position:absolute;top:2px;bottom:2px;background:var(--blue)}
+.gantt .tr i.buf{background:var(--mark)}
+.axis{grid-column:2;display:flex;justify-content:space-between;color:var(--ink2);font-size:.8125rem}
+ul{margin:0;padding-left:18px}li{margin:0 0 6px}
+.lvl{font-weight:600}
+.foot{padding:14px 28px;font-size:.875rem;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1.5px solid var(--ink)}
+.cards a{display:block;color:inherit;text-decoration:none;padding:22px 24px 22px 0;border-bottom:1px solid var(--rule)}
+.cards a:hover h3,.cards a:focus-visible h3{color:var(--blue);text-decoration:underline}
+.cards .k{color:var(--ink2);font-size:.875rem;margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){.num{animation:mk .7s ease-out both}@keyframes mk{from{background-size:0 100%}}.num{background-repeat:no-repeat;background-size:100% 100%}}
+
+:root{--a:var(--blue);--b:#c98a00;--muted:var(--ink2);--line:var(--rule);--panel:var(--paper);--bg:var(--paper);--soft:var(--blue2);--ok:#1a7f4b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b:var(--mark);--ok:#55c78b}}
+.body{padding:30px 28px;display:flex;flex-direction:column;gap:26px}
+.body>header h1{margin-bottom:10px}.ctx{color:var(--ink2);margin:0 0 10px}.take{font-size:1.125rem;max-width:62ch;margin:0}
+.body h2{margin:14px 0 0;padding-top:20px;border-top:1.5px solid var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:1.5px solid var(--ink)}
+.tiles>.card{border:0;padding:16px 16px 4px 0;background:none}
+.tiles>.card+.card{border-left:1px solid var(--rule);padding-left:16px}
+@media (max-width:620px){.tiles>.card+.card{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+.lab{font-size:.875rem;color:var(--ink2);margin:0}
+.val{font:600 2.3rem/1.1 "Barlow Condensed",sans-serif;margin:6px 0;display:inline-block;background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 2px}
+.sub{font-size:.875rem;color:var(--ink2);margin:0}
+.card{border-top:1px solid var(--rule);padding:18px 0 0;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:24px 40px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--ink2);margin-bottom:8px}.sw{display:inline-block;width:12px;height:8px;margin-right:5px}
+svg{display:block;width:100%;height:auto}svg text{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink2)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px 26px}
+.step{border:1.5px solid var(--ink);padding:12px 14px}.step b{display:block;margin-bottom:4px}.step span{color:var(--ink2);font-size:.875rem;display:block;line-height:1.45}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);background:#fff}
+a.back{display:none}
+</style></head><body><div class="sheet"><div class="top"><a href="./">All projects</a><span>Data Mining course</span></div><div class="body"><a class="back" href="../">← All projects</a>
+<header><h1>Voting-pattern analysis with PCA</h1>
+<p class="ctx">Data Mining course. Python, pandas, scikit-learn and matplotlib.</p>
+<p class="take">Principal component analysis of two Knesset elections maps parties and localities by how similarly they vote. Z-score standardization kept the most information in two dimensions, and projecting both elections onto the same axes made them directly comparable.</p></header>
+<section class="tiles">
+<div class="card"><p class="lab">Ballot boxes, Knesset 25</p><p class="val">11,707</p><p class="sub">After removing external envelopes</p></div>
+<div class="card"><p class="lab">Ballot boxes, Knesset 24</p><p class="val">12,127</p><p class="sub">After removing external envelopes</p></div>
+<div class="card"><p class="lab">Parties above 1%</p><p class="val">13</p><p class="sub">Kept for the analysis</p></div>
+<div class="card"><p class="lab">Localities compared</p><p class="val">1,211</p><p class="sub">Present in both elections</p></div>
+</section>
+<section><div class="flow">
+<div class="step"><b>Clean</b><span>Remove external envelopes, keep parties above 1%</span></div>
+<div class="step"><b>Transpose</b><span>Parties become observations, ballot boxes become features</span></div>
+<div class="step"><b>Standardize</b><span>Compare no scaling, Min-Max and Z-score</span></div>
+<div class="step"><b>Reduce</b><span>PCA to two and three components</span></div>
+<div class="step"><b>Compare</b><span>Project both elections on axes fitted to the earlier one</span></div>
+</div></section>
+<section class="two">
+<div class="card"><h3>Variance explained by the first two components</h3><p class="note">Knesset 25, ballot-box level. Z-score was selected because it compares relative voting patterns and retained the most variance.</p>
+<div class="legend"><span><i class="sw" style="background:var(--a)"></i>PC1</span><span><i class="sw" style="background:var(--b)"></i>PC2</span></div><svg viewBox="0 0 520 230" role="img" aria-label="Variance explained by scaling method"><line x1="46" x2="512" y1="200.0" y2="200.0" stroke="var(--grid)"/><text x="40" y="204.0" text-anchor="end">0%</text><line x1="46" x2="512" y1="156.0" y2="156.0" stroke="var(--grid)"/><text x="40" y="160.0" text-anchor="end">20%</text><line x1="46" x2="512" y1="112.0" y2="112.0" stroke="var(--grid)"/><text x="40" y="116.0" text-anchor="end">40%</text><line x1="46" x2="512" y1="68.0" y2="68.0" stroke="var(--grid)"/><text x="40" y="72.0" text-anchor="end">60%</text><line x1="46" x2="512" y1="24.0" y2="24.0" stroke="var(--grid)"/><text x="40" y="28.0" text-anchor="end">80%</text><rect x="74.0" y="105.2" width="99.4" height="94.8" fill="var(--a)"><title>No scaling PC1 43.1%</title></rect><rect x="74.0" y="57.4" width="99.4" height="47.7" fill="var(--b)"><title>No scaling PC2 21.7%</title></rect><text x="123.7" y="51.4" text-anchor="middle" style="fill:var(--ink)">64.9%</text><text x="123.7" y="218" text-anchor="middle">No scaling</text><rect x="229.3" y="81.9" width="99.4" height="118.1" fill="var(--a)"><title>Min-Max PC1 53.7%</title></rect><rect x="229.3" y="44.2" width="99.4" height="37.6" fill="var(--b)"><title>Min-Max PC2 17.1%</title></rect><text x="279.0" y="38.2" text-anchor="middle" style="fill:var(--ink)">70.8%</text><text x="279.0" y="218" text-anchor="middle">Min-Max</text><rect x="384.6" y="82.1" width="99.4" height="117.9" fill="var(--a)"><title>Z-score PC1 53.6%</title></rect><rect x="384.6" y="42.5" width="99.4" height="39.6" fill="var(--b)"><title>Z-score PC2 18.0%</title></rect><text x="434.3" y="36.5" text-anchor="middle" style="fill:var(--ink)">71.6%</text><text x="434.3" y="218" text-anchor="middle">Z-score</text></svg></div>
+<div class="card"><h3>What the components show</h3><p class="note">Interpretation from the course report.</p>
+<div class="scroll"><table><thead><tr><th>Component</th><th>Pattern it separates</th></tr></thead><tbody><tr><td>PC1</td><td>Voting patterns of Arab-sector parties against large Jewish-sector parties</td></tr><tr><td>PC2</td><td>Religious and traditional parties against center and left parties</td></tr><tr><td>PC3 (3D model)</td><td>Differences within groups, such as between Haredi parties and other right-wing parties</td></tr></tbody></table></div></div>
+</section>
+<section class="two">
+<div class="card"><h3>Party map, Z-score PCA</h3><p class="note">Knesset 25. Parties that sit close together have similar voting patterns across ballot boxes.</p><figure><img src="data-mining/img/pca_z_score.jpg" alt="Scatter plot of 13 parties on the first two principal components" loading="lazy"></figure></div>
+<div class="card"><h3>Localities across two elections</h3><p class="note">Fitted on Knesset 24 only. Most localities moved little along PC1, with larger shifts along PC2 in some localities.</p><figure><img src="data-mining/img/projection_24_25.jpg" alt="Localities projected for Knesset 24 and 25 on the same axes, with arrows between elections" loading="lazy"></figure></div>
+</section>
+</div><div class="foot">Yovel Mizrahi · B.Sc. Industrial Engineering &amp; Management, Afeka</div></div></body></html>
